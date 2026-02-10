@@ -1,0 +1,596 @@
+export type Category =
+    | "Rice & Biryani"
+    | "Starters"
+    | "Fried Rice"
+    | "Pizza & Pasta"
+    | "Burgers & Sandwiches"
+    | "Snacks & Maggi"
+    | "Momos"
+    | "Ice Creams"
+    | "Salads"
+    | "Cakes"
+    | "Beverages";
+
+export interface MenuItem {
+    id: number;
+    name: string;
+    description: string;
+    price: number; // Changed to number for easier formatting
+    category: Category;
+    image: string;
+    isVeg: boolean;
+    isArakuSpecial?: boolean;
+    isBestseller?: boolean;
+    ingredients?: string[];
+    rating?: number;
+}
+
+export const menuItems: MenuItem[] = [
+    // RICE & BIRYANI
+    {
+        id: 101,
+        name: "Araku Special Chicken Biryani",
+        description: "Premium biryani with tender chicken pieces, served with raita and salan.",
+        price: 336,
+        category: "Rice & Biryani",
+        image: "/images/araku-chic-biryani.jpg",
+        isVeg: false,
+        isArakuSpecial: true,
+        isBestseller: true,
+        rating: 4.8,
+    },
+    {
+        id: 102,
+        name: "Chicken Dum Biryani",
+        description: "Aromatic basmati rice cooked with marinated chicken in traditional dum style.",
+        price: 266,
+        category: "Rice & Biryani",
+        image: "/images/chicken-dum-biryani.png",
+        isVeg: false,
+    },
+    {
+        id: 103,
+        name: "Curd Rice",
+        description: "Comforting white rice mixed with yogurt, tempered with curry leaves and mustard seeds.",
+        price: 180,
+        category: "Rice & Biryani",
+        image: "/images/curd-rice.jpg",
+        isVeg: true,
+    },
+    {
+        id: 104,
+        name: "Egg Biryani",
+        description: "Flavorful biryani rice served with spiced boiled eggs.",
+        price: 240,
+        category: "Rice & Biryani",
+        image: "/images/egg-biryani.png",
+        isVeg: false,
+    },
+    {
+        id: 105,
+        name: "Chilli Lollipop Chicken Biryani",
+        description: "Spicy chicken lollipops served over fragrant biryani rice.",
+        price: 350,
+        category: "Rice & Biryani",
+        image: "/images/araku-chic-biryani.jpg",
+        isVeg: false,
+    },
+    {
+        id: 106,
+        name: "Fried Chicken Biryani",
+        description: "Classic biryani topped with crispy, golden fried chicken pieces.",
+        price: 320,
+        category: "Rice & Biryani",
+        image: "/images/araku-chic-biryani.jpg",
+        isVeg: false,
+    },
+
+    // STARTERS
+    {
+        id: 201,
+        name: "Nashville Fried Chicken",
+        description: "Spicy red-coated fried chicken pieces with a signature kick.",
+        price: 280,
+        category: "Starters",
+        image: "/images/nashville-fried-chicken.png",
+        isVeg: false,
+        isBestseller: true,
+    },
+    {
+        id: 202,
+        name: "Fried Chicken",
+        description: "Golden crispy fried chicken, juicy on the inside.",
+        price: 250,
+        category: "Starters",
+        image: "/images/nashville-fried-chicken.png",
+        isVeg: false,
+    },
+    {
+        id: 203,
+        name: "Chicken Pops",
+        description: "Bite-sized fried chicken pieces, perfect for snacking.",
+        price: 220,
+        category: "Starters",
+        image: "/images/chicken-pops.png",
+        isVeg: false,
+    },
+    {
+        id: 204,
+        name: "Saucy Korean Chicken Wings",
+        description: "Wings tossed in a glossy, sweet and spicy Korean sauce.",
+        price: 329,
+        category: "Starters",
+        image: "/images/korean-wings.png",
+        isVeg: false,
+    },
+    {
+        id: 205,
+        name: "Crispy Chicken Wings",
+        description: "Plain, golden crispy wings served with a dip.",
+        price: 299,
+        category: "Starters",
+        image: "/images/korean-wings.png",
+        isVeg: false,
+    },
+
+    // FRIED RICE (Veg & Non-Veg)
+    {
+        id: 301,
+        name: "Schezwan Paneer Fried Rice",
+        description: "Spicy red fried rice tossed with soft paneer cubes.",
+        price: 260,
+        category: "Fried Rice",
+        image: "/images/veg-fried-rice.png",
+        isVeg: true,
+    },
+    {
+        id: 302,
+        name: "Schezwan Mushroom Fried Rice",
+        description: "Spicy stir-fried rice with earthy mushrooms.",
+        price: 260,
+        category: "Fried Rice",
+        image: "/images/veg-fried-rice.png",
+        isVeg: true,
+    },
+    {
+        id: 303,
+        name: "Schezwan Veg Fried Rice",
+        description: "Fiery red fried rice loaded with mixed vegetables.",
+        price: 240,
+        category: "Fried Rice",
+        image: "/images/veg-fried-rice.png",
+        isVeg: true,
+    },
+    {
+        id: 304,
+        name: "Paneer Fried Rice",
+        description: "Mildly spiced fried rice with plenty of paneer chunks.",
+        price: 250,
+        category: "Fried Rice",
+        image: "/images/veg-fried-rice.png",
+        isVeg: true,
+    },
+    {
+        id: 305,
+        name: "Mushroom Fried Rice",
+        description: "Classic fried rice tossed with fresh mushrooms.",
+        price: 250,
+        category: "Fried Rice",
+        image: "/images/veg-fried-rice.png",
+        isVeg: true,
+    },
+    {
+        id: 306,
+        name: "Veg Fried Rice",
+        description: "Simple and delicious fried rice with carrots, beans, and peas.",
+        price: 220,
+        category: "Fried Rice",
+        image: "/images/veg-fried-rice.png",
+        isVeg: true,
+    },
+    {
+        id: 307,
+        name: "Egg Fried Rice",
+        description: "Fried rice tossed with scrambled eggs and spring onions.",
+        price: 230,
+        category: "Fried Rice",
+        image: "/images/veg-fried-rice.png",
+        isVeg: false,
+    },
+    {
+        id: 308,
+        name: "Schezwan Egg Fried Rice",
+        description: "Spicy version of egg fried rice with schezwan sauce.",
+        price: 240,
+        category: "Fried Rice",
+        image: "/images/veg-fried-rice.png",
+        isVeg: false,
+    },
+    {
+        id: 309,
+        name: "Chicken Fried Rice",
+        description: "Wok-tossed rice with tender chicken pieces and egg.",
+        price: 280,
+        category: "Fried Rice",
+        image: "/images/chicken-fried-rice.png",
+        isVeg: false,
+        isBestseller: true,
+    },
+    {
+        id: 310,
+        name: "Schezwan Double Egg Chicken Fried Rice",
+        description: "Loaded fried rice with extra eggs, chicken, and spicy sauce.",
+        price: 320,
+        category: "Fried Rice",
+        image: "/images/chicken-fried-rice.png",
+        isVeg: false,
+    },
+
+    // PIZZA & PASTA
+    {
+        id: 401,
+        name: "Veg Pizza",
+        description: "Classic vegetable pizza with mozzarella cheese.",
+        price: 250,
+        category: "Pizza & Pasta",
+        image: "/images/margherita-pizza.jpg",
+        isVeg: true,
+    },
+    {
+        id: 402,
+        name: "Margherita Pizza",
+        description: "Traditional Italian pizza with tomato sauce, mozzarella, and basil.",
+        price: 280,
+        category: "Pizza & Pasta",
+        image: "/images/margherita-pizza.jpg",
+        isVeg: true,
+        isBestseller: true,
+    },
+    {
+        id: 403,
+        name: "Mushroom Pizza",
+        description: "Topped with sliced mushrooms and herbs.",
+        price: 290,
+        category: "Pizza & Pasta",
+        image: "/images/margherita-pizza.png",
+        isVeg: true,
+    },
+    {
+        id: 404,
+        name: "Araku Special Pizza",
+        description: "Chef's special veggie pizza with premium toppings.",
+        price: 350,
+        category: "Pizza & Pasta",
+        image: "/images/margherita-pizza.png",
+        isVeg: true,
+    },
+    {
+        id: 405,
+        name: "Paneer Pizza",
+        description: "Pizza topped with spiced paneer cubes.",
+        price: 320,
+        category: "Pizza & Pasta",
+        image: "/images/margherita-pizza.png",
+        isVeg: true,
+    },
+    {
+        id: 406,
+        name: "Peri Peri Paneer Pizza",
+        description: "Spicy paneer pizza with peri peri seasoning.",
+        price: 330,
+        category: "Pizza & Pasta",
+        image: "/images/margherita-pizza.png",
+        isVeg: true,
+    },
+    {
+        id: 407,
+        name: "Chicken Pizza",
+        description: "Classic pizza with juicy chicken chunks.",
+        price: 320,
+        category: "Pizza & Pasta",
+        image: "/images/chicken-pizza.png",
+        isVeg: false,
+    },
+    {
+        id: 408,
+        name: "Barbeque Chicken Pizza",
+        description: "Smoky BBQ sauce base with grilled chicken.",
+        price: 340,
+        category: "Pizza & Pasta",
+        image: "/images/chicken-pizza.png",
+        isVeg: false,
+    },
+    {
+        id: 409,
+        name: "Chicken Tikka Pizza",
+        description: "Indian fusion pizza with tandoori chicken tikka.",
+        price: 350,
+        category: "Pizza & Pasta",
+        image: "/images/chicken-pizza.png",
+        isVeg: false,
+    },
+    {
+        id: 410,
+        name: "Araku Special Chicken Pizza",
+        description: "Premium loaded chicken pizza with secret sauce.",
+        price: 349,
+        category: "Pizza & Pasta",
+        image: "/images/chicken-pizza.png",
+        isVeg: false,
+        isArakuSpecial: true,
+    },
+    {
+        id: 411,
+        name: "Veg Alfredo Pasta",
+        description: "Creamy white sauce pasta with broccoli and bell peppers.",
+        price: 280,
+        category: "Pizza & Pasta",
+        image: "/images/alfredo-pasta.png",
+        isVeg: true,
+    },
+    {
+        id: 412,
+        name: "Non Veg Mac And Cheese Fully Loaded",
+        description: "Rich cheesy macaroni loaded with chicken.",
+        price: 420,
+        category: "Pizza & Pasta",
+        image: "/images/mac-cheese.png",
+        isVeg: false,
+    },
+    {
+        id: 413, // Added missing items to match list if needed, or mapping existing
+        name: "Veg Dry Pasta",
+        description: "Pasta tossed in spicy red sauce with exotic vegetables.",
+        price: 260,
+        category: "Pizza & Pasta",
+        image: "/images/alfredo-pasta.png", // Fallback to pasta image
+        isVeg: true,
+    },
+    {
+        id: 414,
+        name: "Mac And Cheese Fully Loaded",
+        description: "Classic macaroni and cheese with extra cheese topping.",
+        price: 350,
+        category: "Pizza & Pasta",
+        image: "/images/mac-cheese.png",
+        isVeg: true,
+    },
+
+    // BURGERS & SANDWICHES
+    {
+        id: 501,
+        name: "Paneer Burger",
+        description: "Crispy paneer patty with lettuce and mayo.",
+        price: 220,
+        category: "Burgers & Sandwiches",
+        image: "/images/chicken-burger.png", // Fallback as per instruction
+        isVeg: true,
+    },
+    {
+        id: 502,
+        name: "Nashville Chicken Burger",
+        description: "Spicy fried chicken burger with coleslaw.",
+        price: 280,
+        category: "Burgers & Sandwiches",
+        image: "/images/chicken-burger.png",
+        isVeg: false,
+        isBestseller: true,
+    },
+    {
+        id: 503,
+        name: "Chicken Burger",
+        description: "Classic grilled chicken burger.",
+        price: 250,
+        category: "Burgers & Sandwiches",
+        image: "/images/chicken-burger.png",
+        isVeg: false,
+    },
+    {
+        id: 504,
+        name: "Paneer Tikka Sandwich",
+        description: "Grilled sandwich filled with spicy paneer tikka.",
+        price: 200,
+        category: "Burgers & Sandwiches",
+        image: "/images/chicken-sandwich.png", // Fallback
+        isVeg: true,
+    },
+    {
+        id: 505,
+        name: "Chicken Cheese Sandwich",
+        description: "Grilled sandwich with chicken and melting cheese.",
+        price: 220,
+        category: "Burgers & Sandwiches",
+        image: "/images/chicken-sandwich.png",
+        isVeg: false,
+    },
+    {
+        id: 506,
+        name: "Barbeque Paneer Sandwich",
+        description: "Grilled sandwich with BBQ paneer filling.",
+        price: 210,
+        category: "Burgers & Sandwiches",
+        image: "/images/chicken-sandwich.png",
+        isVeg: true,
+    },
+    {
+        id: 507,
+        name: "Chicken Sandwich",
+        description: "Classic chicken sandwich with fresh veggies.",
+        price: 180,
+        category: "Burgers & Sandwiches",
+        image: "/images/chicken-sandwich.png",
+        isVeg: false,
+    },
+
+    // SNACKS & MAGGI
+    {
+        id: 601,
+        name: "Madurai Butter Bun",
+        description: "Soft bun slathered with rich butter.",
+        price: 60,
+        category: "Snacks & Maggi",
+        image: "/images/fries.png", // Mapping snacks to fries as requested "ALL fries and snacks -> fries.png"
+        isVeg: true,
+    },
+    {
+        id: 602,
+        name: "Veg Nuggets",
+        description: "Golden fried vegetable nuggets (6 pcs).",
+        price: 150,
+        category: "Snacks & Maggi",
+        image: "/images/chicken-pops.png", // Visually similar
+        isVeg: true,
+    },
+    {
+        id: 603,
+        name: "Chicken Nuggets",
+        description: "Crispy chicken nuggets served with ketchup (6 pcs).",
+        price: 200,
+        category: "Snacks & Maggi",
+        image: "/images/chicken-pops.png",
+        isVeg: false,
+    },
+    {
+        id: 604,
+        name: "Peri Peri French Fries",
+        description: "Fries tossed in spicy peri peri seasoning.",
+        price: 140,
+        category: "Snacks & Maggi",
+        image: "/images/fries.png",
+        isVeg: true,
+    },
+    {
+        id: 605,
+        name: "Masala Veg Maggi",
+        description: "Spicy vegetable noodles cooked to perfection.",
+        price: 100,
+        category: "Snacks & Maggi",
+        image: "/images/fries.png", // Fallback
+        isVeg: true,
+    },
+    {
+        id: 606,
+        name: "Masala Chicken Maggi",
+        description: "Maggi noodles with chicken chunks and spices.",
+        price: 140,
+        category: "Snacks & Maggi",
+        image: "/images/fries.png", // Fallback
+        isVeg: false,
+    },
+    {
+        id: 607,
+        name: "Salted French Fries",
+        description: "Classic salted crispy french fries.",
+        price: 120,
+        category: "Snacks & Maggi",
+        image: "/images/fries.png",
+        isVeg: true,
+    },
+
+    // MOMOS
+    {
+        id: 701,
+        name: "Veg Momos",
+        description: "Steamed dumplings filled with mixed vegetables.",
+        price: 180,
+        category: "Momos",
+        image: "/images/chicken-momos.png", // Mapping all momos
+        isVeg: true,
+    },
+    {
+        id: 702,
+        name: "Tandoori Chicken Momos",
+        description: "Chicken momos marinated in tandoori spices and grilled.",
+        price: 240,
+        category: "Momos",
+        image: "/images/chicken-momos.png",
+        isVeg: false,
+    },
+    {
+        id: 703,
+        name: "Chicken Momos",
+        description: "Classic steamed chicken dumplings.",
+        price: 200,
+        category: "Momos",
+        image: "/images/chicken-momos.png",
+        isVeg: false,
+    },
+    {
+        id: 704,
+        name: "Cheese Corn Momos",
+        description: "Steamed momos filled with cheese and sweet corn.",
+        price: 210,
+        category: "Momos",
+        image: "/images/chicken-momos.png",
+        isVeg: true,
+    },
+
+    // ICE CREAMS & CAKES
+    {
+        id: 801,
+        name: "Blackcurrant Ice Cream",
+        description: "Creamy purple scoop with real blackcurrant chunks.",
+        price: 120,
+        category: "Ice Creams",
+        image: "/images/milkshake.png", // Fallback to milkshake if no ice cream image
+        isVeg: true,
+    },
+    {
+        id: 802,
+        name: "Death By Chocolate Cake",
+        description: "Decadent dark chocolate cake loaded with nuts/chips.",
+        price: 224,
+        category: "Cakes",
+        image: "/images/death-by-chocolate-cake.png",
+        isVeg: true,
+        isBestseller: true,
+    },
+    {
+        id: 803,
+        name: "Red Velvet Cake",
+        description: "Classic red velvet slice with white chocolate.",
+        price: 200,
+        category: "Cakes",
+        image: "/images/death-by-chocolate-cake.png", // Fallback
+        isVeg: true,
+    },
+
+    // BEVERAGES & SHAKES
+    {
+        id: 1101,
+        name: "Cold Coffee",
+        description: "Chilled brewed coffee served with ice and cream.",
+        price: 150,
+        category: "Beverages",
+        image: "/images/cold-coffee.png",
+        isVeg: true,
+        isBestseller: true,
+    },
+    {
+        id: 1102,
+        name: "Chocolate Milkshake",
+        description: "Thick and creamy chocolate shake with whipped cream.",
+        price: 180,
+        category: "Beverages",
+        image: "/images/milkshake.png",
+        isVeg: true,
+    },
+    {
+        id: 1103,
+        name: "Blue Curacao Mojito",
+        description: "Refreshing bright blue fizz with lemon and mint.",
+        price: 160,
+        category: "Beverages",
+        image: "/images/milkshake.png", // Mocktail mapping
+        isVeg: true,
+    },
+    {
+        id: 1104,
+        name: "KitKat Thickshake",
+        description: "Crunchy KitKat blended into a thick milkshake.",
+        price: 200,
+        category: "Beverages",
+        image: "/images/milkshake.png",
+        isVeg: true,
+    },
+];
